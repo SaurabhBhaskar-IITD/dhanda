@@ -116,6 +116,7 @@ export default function Music() {
             <div className="track__links">
               <a
                 href={spotifySearch(t.title)}
+                aria-label={`${t.title} on Spotify`}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => { setDiscovered(true); track('music_click', { track_id: t.id, platform: 'spotify' }); }}
@@ -124,6 +125,7 @@ export default function Music() {
               </a>
               <a
                 href={youtubeSearch(t.title)}
+                aria-label={`${t.title} on YouTube`}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => { setDiscovered(true); track('music_click', { track_id: t.id, platform: 'youtube' }); }}

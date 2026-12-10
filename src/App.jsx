@@ -7,12 +7,14 @@ import FanZone from './components/FanZone.jsx';
 import Crew from './components/Crew.jsx';
 import Story from './components/Story.jsx';
 import Footer from './components/Footer.jsx';
-import Dashboard from './components/Dashboard.jsx';
+import { lazy, Suspense } from 'react';
+// Analytics page code is only downloaded on /analytics, not by every fan.
+const Dashboard = lazy(() => import('./components/Dashboard.jsx'));
 import ConsentBanner from './components/ConsentBanner.jsx';
 
 export default function App() {
   const isDashboard = window.location.pathname.replace(/\/+$/, '') === '/analytics';
-  if (isDashboard) return <Dashboard />;
+  if (isDashboard) return <Suspense fallback={null}><Dashboard /></Suspense>;
 
   return (
     <>

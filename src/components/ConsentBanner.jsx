@@ -1,10 +1,17 @@
 import { useEffect, useState } from 'react';
+
+// Show the banner once fonts are ready and the page is idle, so it never shifts while fonts swap (CLS).
+const whenSettled = (fn) => {
+  const ready = document.fonts?.ready || Promise.resolve();
+  ready.then(() => (window.requestIdleCallback || setTimeout)(fn, { timeout: 1500 }));
+};
 import { getConsent, setConsent, hasProductionAnalytics } from '../lib/analytics.js';
 
 export const openConsent = () => window.dispatchEvent(new CustomEvent('dnw:open-consent'));
 
 export default function ConsentBanner() {
-  const [open, setOpen] = useState(() => getConsent() === null);
+  const [open, setOpen] = useState(false);
+  useEffect(() => { if (getConsent() === null) whenSettled(() => setOpen(true)); }, []);
   const [current, setCurrent] = useState(getConsent);
 
   useEffect(() => {
@@ -22,7 +29,7 @@ export default function ConsentBanner() {
   };
 
   return (
-    <aside className="consent" role="dialog" aria-live="polite" aria-labelledby="consent-title">
+    <div className="consent" role="dialog" aria-modal="false" aria-labelledby="consent-title">
       <p id="consent-title" className="consent__title">Analytics &amp; privacy</p>
       <p className="consent__text">
         We count anonymous interactions (clicks, votes, shares; random IDs, never names or emails) to improve this fan
@@ -37,6 +44,6 @@ export default function ConsentBanner() {
         <button type="button" className="btn btn--primary" onClick={() => choose('granted')}>Allow analytics</button>
         <button type="button" className="btn btn--ghost" onClick={() => choose('denied')}>Decline</button>
       </div>
-    </aside>
+    </div>
   );
 }

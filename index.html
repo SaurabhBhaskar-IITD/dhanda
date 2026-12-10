@@ -28,10 +28,14 @@
     <meta name="twitter:image" content="https://your-domain.vercel.app/og-card.png" />
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preconnect" href="https://www.premiertickets.co" crossorigin />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Barlow+Condensed:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <!-- LCP: hero image is requested from the HTML, not after JS renders (no redirect hop). -->
+    <link rel="preconnect" href="https://wp-admin.premiertickets.co" />
+    <link rel="preload" as="image" href="https://wp-admin.premiertickets.co/assets/uploads/2026/02/Dhanda-Nyoliwala.jpg" fetchpriority="high" />
+    <!-- Self-hosted fonts (no render-blocking third-party CSS); above-the-fold faces preloaded. -->
+    <link rel="preload" href="/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/barlow-condensed-600.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin />
+    <style>.seo-fallback{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}</style>
 
     <script type="application/ld+json">
     {
@@ -60,11 +64,13 @@
   <body>
     <noscript>Dhanda Nyoliwala fan site. Enable JavaScript to use music, ticket and fan features.</noscript>
     <div id="root">
-      <!-- Crawlable fallback; React replaces this on load. -->
+      <!-- Crawlable fallback, visually hidden so replacing it causes no layout shift. -->
+      <div class="seo-fallback">
       <h1>Dhanda Nyoliwala</h1>
       <p>Haryanvi rapper and live performer. Rooted in Haryana. Heard worldwide. Tracks: Full Set, Russian Bandana, Knife Brows, Up To U, Not Guilty, Maruti, Tension.</p>
       <p>Live: Rolling Loud India, Mumbai (Dec 12–13, 2026) · Pinnaca Festival, Lucknow (Dec 19–20, 2026) · Kangra Valley Karnival, Dharamshala (Dec 24–25, 2026).</p>
       <p><a href="https://open.spotify.com/artist/2rN8LHqK4TBI7y3d9POvJb">Spotify</a> · <a href="https://www.youtube.com/@its_dhanda_nyoliwala">YouTube</a> · <a href="https://www.instagram.com/dhanda_nyoliwala">Instagram</a> · <a href="https://www.district.in/events/dhanda-nyoliwala/artist">Concert listings</a></p>
+      </div>
     </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

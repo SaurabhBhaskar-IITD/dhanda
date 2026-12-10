@@ -8,7 +8,7 @@ export const ARTIST = {
   instagram: 'https://www.instagram.com/dhanda_nyoliwala',
   concerts: 'https://www.district.in/events/dhanda-nyoliwala/artist',
   // Reference photograph supplied in the brief. Attribution shown in the hero.
-  heroImage: 'https://www.premiertickets.co/assets/uploads/2026/02/Dhanda-Nyoliwala.jpg',
+  heroImage: 'https://wp-admin.premiertickets.co/assets/uploads/2026/02/Dhanda-Nyoliwala.jpg',
   heroImageSource: 'premiertickets.co (reference asset supplied in the project brief)',
 };
 

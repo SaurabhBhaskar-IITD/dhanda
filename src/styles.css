@@ -1,3 +1,11 @@
+/* Self-hosted Google Fonts (OFL), latin subset. */
+@font-face { font-family: 'Anton'; font-weight: 400; font-style: normal; font-display: swap; src: url(/fonts/anton-400.woff2) format('woff2'); }
+@font-face { font-family: 'Barlow Condensed'; font-weight: 400; font-style: normal; font-display: swap; src: url(/fonts/barlow-condensed-400.woff2) format('woff2'); }
+@font-face { font-family: 'Barlow Condensed'; font-weight: 500; font-style: normal; font-display: swap; src: url(/fonts/barlow-condensed-500.woff2) format('woff2'); }
+@font-face { font-family: 'Barlow Condensed'; font-weight: 600; font-style: normal; font-display: swap; src: url(/fonts/barlow-condensed-600.woff2) format('woff2'); }
+@font-face { font-family: 'Barlow Condensed'; font-weight: 700; font-style: normal; font-display: swap; src: url(/fonts/barlow-condensed-700.woff2) format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 400 600; font-style: normal; font-display: swap; src: url(/fonts/inter-var.woff2) format('woff2'); }
+
 :root {
   --black: #0a0a0a;
   --ink: #111010;
@@ -156,7 +164,7 @@ code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.9em; 
 .tape { background: var(--red); color: var(--black); overflow: hidden; white-space: nowrap; padding: 10px 0; }
 .tape__track {
   display: inline-flex; animation: marquee 28s linear infinite;
-  font-family: var(--display); font-size: 20px; text-transform: uppercase; letter-spacing: 0.06em;
+  font-family: var(--display); font-size: 24px; text-transform: uppercase; letter-spacing: 0.06em;
 }
 .tape__track span { padding-right: 0; }
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
@@ -273,7 +281,7 @@ code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.9em; 
   font-family: var(--cond); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; font-size: 18px;
 }
 .poll__btn:disabled { cursor: default; }
-.poll__cta { font-size: 12px; letter-spacing: 0.16em; color: var(--red); }
+.poll__cta { font-size: 12px; letter-spacing: 0.16em; color: #e5383b; } /* lighter red: 4.5:1 contrast at small size */
 .is-chosen .poll__btn span:first-child { color: var(--red); }
 .poll__bar { height: 6px; background: rgba(237, 230, 214, 0.1); }
 .poll__bar span { display: block; height: 100%; background: var(--red); transition: width 0.6s cubic-bezier(.2, .7, .2, 1); }
