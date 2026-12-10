@@ -21,6 +21,10 @@ Optional environment variables (copy `.env.example` to `.env.local`):
 
 The build replaces the placeholder `https://your-domain.vercel.app` in `index.html`, `robots.txt` and `sitemap.xml` with `VITE_SITE_URL` (or Vercel's production URL when unset).
 
+## Deploy to Netlify
+
+Connected to this GitHub repo: every push to `main` redeploys. `netlify.toml` sets the build (`npm run build` → `dist`), the `/analytics` route, security and cache headers. Netlify's `URL` is used for canonical, OG and share links unless `VITE_SITE_URL` is set.
+
 ## Deploy to Vercel
 
 Vercel detects Vite automatically. Use Build command `npm run build` and Output directory `dist`.

@@ -9,7 +9,9 @@ const PLACEHOLDER = 'https://your-domain.vercel.app';
 // index.html, robots.txt and sitemap.xml at build time, so canonical/OG tags are correct.
 function siteUrl(env) {
   const url = (env.VITE_SITE_URL && !env.VITE_SITE_URL.includes('your-domain') && env.VITE_SITE_URL)
-    || (process.env.VERCEL_PROJECT_PRODUCTION_URL && `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`);
+    || (process.env.VERCEL_PROJECT_PRODUCTION_URL && `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`)
+    // Netlify sets URL to the site's main address in production builds.
+    || (process.env.CONTEXT === 'production' && process.env.URL);
   return {
     name: 'dnw-site-url',
     transformIndexHtml: (html) => (url ? html.split(PLACEHOLDER).join(url.replace(/\/$/, '')) : html),
