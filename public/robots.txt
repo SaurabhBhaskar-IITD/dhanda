@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /analytics
+Disallow: /*?analytics=true
+
+Sitemap: https://your-domain.vercel.app/sitemap.xml
