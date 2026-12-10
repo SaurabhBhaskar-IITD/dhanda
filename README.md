@@ -15,7 +15,8 @@ npm run preview    # preview the build
 
 Optional environment variables (copy `.env.example` to `.env.local`):
 
-- `VITE_GA4_ID`: GA4 measurement ID. Leave blank to keep analytics local only.
+- `VITE_GA4_ID`: GA4 measurement ID (production: `G-JD3Z2ZRZBT`, set in `.env.production`).
+- `VITE_GTM_ID`: Google Tag Manager container (production: `GTM-NGHFZNGD`). Both load only after the visitor allows analytics. Do not add a GA4 page_view tag inside GTM, or page views will double.
 - `VITE_SITE_URL`: canonical URL used for share and UTM links.
 
 The build replaces the placeholder `https://your-domain.vercel.app` in `index.html`, `robots.txt` and `sitemap.xml` with `VITE_SITE_URL` (or Vercel's production URL when unset).

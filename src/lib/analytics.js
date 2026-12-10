@@ -135,6 +135,17 @@ function loadGa4(id) {
   s.async = true;
   s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`;
   document.head.appendChild(s);
+  // GTM container (VITE_GTM_ID) for tags managed in Tag Manager. It currently holds no GA4 tag, so GA4
+  // is sent only by the gtag config below. Do not add a GA4 page_view tag in GTM, or page views double.
+  const gtm = import.meta.env.VITE_GTM_ID;
+  if (gtm) {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+    const g = document.createElement("script");
+    g.async = true;
+    g.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(gtm)}`;
+    document.head.appendChild(g);
+  }
   window.dataLayer = window.dataLayer || [];
   window.gtag = function gtag() { window.dataLayer.push(arguments); };
   window.gtag('js', new Date());
