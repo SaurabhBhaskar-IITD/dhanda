@@ -2,10 +2,28 @@
   command = "npm run build"
   publish = "dist"
 
+[functions]
+  node_bundler = "esbuild"
+
 [build.environment]
   NODE_VERSION = "20"
 
-# SPA route for the internal analytics page.
+# Legacy dashboard URLs go through the protected route (server-side, so no auth bypass).
+[[redirects]]
+  from = "/"
+  to = "/analytics"
+  status = 302
+  force = true
+  query = {analytics = "true"}
+
+[[redirects]]
+  from = "/index.html"
+  to = "/analytics"
+  status = 302
+  force = true
+  query = {analytics = "true"}
+
+# SPA route for the internal analytics page (Basic Auth via edge function netlify/edge-functions/analytics-auth.ts).
 [[redirects]]
   from = "/analytics"
   to = "/index.html"
@@ -28,3 +46,4 @@
   for = "/analytics"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store, private"

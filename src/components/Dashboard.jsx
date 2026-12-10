@@ -4,6 +4,7 @@ import {
   EVENT_NAMES, ENGAGED_EVENTS, CONVERSION_EVENTS, MAX_EVENTS, hasProductionAnalytics, getConsent,
 } from '../lib/analytics.js';
 import { TRACKS } from '../data.js';
+import ConcertDemand from './ConcertDemand.jsx';
 
 const pct = (num, den) => (den > 0 ? `${((num / den) * 100).toFixed(1)}%` : '—');
 const titleOf = (id) => TRACKS.find((t) => t.id === id)?.title || id;
@@ -171,9 +172,9 @@ export default function Dashboard() {
       <header className="dash__head">
         <p className="eyebrow">Internal · prototype</p>
         <h1>Analytics</h1>
-        <p className="dash__badge">Browser-local data · not production analytics</p>
+        <p className="dash__badge">Mixed: global server data + browser-local data, clearly labelled</p>
         <p className="dash__note">
-          Every number below is computed from events recorded in <strong>this browser's localStorage</strong>. Nothing is
+          Concert Demand Intelligence uses real server-side submissions from all visitors. Every other number is computed from events recorded in <strong>this browser's localStorage</strong>. Nothing is
           estimated, sampled or fabricated, and nothing is sent to a server. Other people's visits are not visible here, so
           unique visitors will normally be 1 per browser.
         </p>
@@ -192,6 +193,10 @@ export default function Dashboard() {
         </p>
         <nav className="dash__nav"><a href="/">Back to site</a></nav>
       </header>
+
+      <ConcertDemand />
+
+      <p className="dash__badge">Everything below: browser-local data · this browser only</p>
 
       <section className="dash__block" aria-labelledby="ns-title">
         <h2 id="ns-title">North Star · Weekly Active Engaged Fans</h2>
@@ -223,8 +228,8 @@ export default function Dashboard() {
           <Table head={['Source', 'First-touch visitors', 'Sessions']} rows={m.sources} empty="No visits recorded yet." />
         </div>
         <div>
-          <h2>Requested cities</h2>
-          <p className="dash__note">Distinct visitors per city.</p>
+          <h2>Requested cities (this browser)</h2>
+          <p className="dash__note">Distinct visitors per city in this browser. Global demand is in Concert Demand Intelligence above.</p>
           <Table head={['City', 'Requests']} rows={m.cities} empty="No city requests yet." />
         </div>
       </section>

@@ -11,8 +11,8 @@ export default function Footer() {
         </p>
         <a className="footer__top" href="#top">Back to top</a>
         <p className="footer__note footer__privacy" id="privacy">
-          Privacy: votes, city requests, fan cards and DNW Crew demo sign-ups stay in your browser and are never sent
-          anywhere. Anonymous interaction events (random IDs, no names or emails) are logged on this device, and sent to
+          Privacy: votes, fan cards and DNW Crew demo sign-ups stay in your browser and are never sent anywhere. City
+          requests are stored anonymously on our server (city and source only; no name, email or IP address). Anonymous interaction events (random IDs, no names or emails) are logged on this device, and sent to
           Google Analytics only if you allow it.{' '}
           <button type="button" className="footer__link" onClick={openConsent}>Analytics settings</button>
         </p>

@@ -6,7 +6,8 @@ import { initAnalytics, track, trackReferredVisit } from './lib/analytics.js';
 
 // Legacy dashboard URL (/?analytics=true) now lives at /analytics.
 if (new URLSearchParams(window.location.search).get('analytics') === 'true') {
-  window.history.replaceState(null, '', '/analytics');
+  // Full navigation so the server-side password check always runs.
+  window.location.replace('/analytics');
 }
 const isDashboard = window.location.pathname.replace(/\/+$/, '') === '/analytics';
 
