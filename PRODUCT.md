@@ -34,7 +34,7 @@ Status key: ✅ works for real · 🧪 browser-local prototype · 🔮 proposed.
 | Live shows + tickets | ✅ (dates from brief) | "Is he near me, where are tickets?" | Direct revenue | `ticket_click` / visitors |
 | Add to calendar (.ics) | ✅ | Forget the date before buying | High intent, zero backend | `calendar_add`; tickets after calendar |
 | Show share to WhatsApp | ✅ | People go to gigs in groups | Group demand drives tickets | `share_click[context=show]`, `referred_visit[campaign=show_*]` |
-| City requests (incl. typed city) | 🧪 | "Come to my city" | Demand signal for routing | distinct visitors per city |
+| City requests (incl. typed city) | ✅ server-side (Netlify Functions + Blobs) | "Come to my city" | Demand signal for routing | distinct visitors per city |
 | Song vote | 🧪 | Fans want a voice | Zero-friction first action | `poll_vote` / visitors |
 | Fan card + referral link | ✅ (generation, sharing) | Fans want to show identity | Compounding acquisition loop | share attempts / card, referred visits / share |
 | DNW Crew registration | 🧪 demo, nothing sent | "Tell me first" | Future owned channel | `fan_signup` / visitors |
@@ -73,7 +73,7 @@ Every event carries anonymous `visitor`, `session`, `ts`, `source`, `first_sourc
 
 ## MVP limitations
 
-- Votes, city requests, fan cards and Crew sign-ups live **only in the visitor's browser**. `/analytics` shows one browser (normally 1 visitor). Cross-visitor data needs GA4 (`VITE_GA4_ID` + consent) or a backend.
+- City requests are stored server-side (Netlify Blobs, one record per submission, city + source + timestamp only) and shown globally in /analytics → Concert Demand Intelligence. Votes, fan cards and Crew sign-ups still live **only in the visitor's browser**. `/analytics` shows one browser (normally 1 visitor). Cross-visitor data needs GA4 (`VITE_GA4_ID` + consent) or a backend.
 - DNW Crew is a demo: nothing is sent or stored server-side.
 - Referral credit for the sharer needs cross-device joins (GA4 custom dimension or backend).
 - Track links open search results until exact URLs are confirmed; hero photo is a reference asset to replace before launch.

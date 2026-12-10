@@ -21,6 +21,10 @@ Optional environment variables (copy `.env.example` to `.env.local`):
 
 The build replaces the placeholder `https://your-domain.vercel.app` in `index.html`, `robots.txt` and `sitemap.xml` with `VITE_SITE_URL` (or Vercel's production URL when unset).
 
+## Private analytics
+
+`/analytics` and `/analytics/api/*` use HTTP Basic Auth (any username). The password is set server-side: override the MVP default with the `ANALYTICS_PASSWORD` environment variable in Netlify. City requests: `POST /api/city-request` → Netlify Blobs store `concert-requests`; protected export at `/analytics/api/concert-demand?format=csv`.
+
 ## Deploy to Netlify
 
 Connected to this GitHub repo: every push to `main` redeploys. `netlify.toml` sets the build (`npm run build` → `dist`), the `/analytics` route, security and cache headers. Netlify's `URL` is used for canonical, OG and share links unless `VITE_SITE_URL` is set.
