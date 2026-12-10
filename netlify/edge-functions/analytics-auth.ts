@@ -16,27 +16,41 @@ async function authorized(req: Request) {
   return diff === 0;
 }
 
+const LOGOUT_COOKIE = 'dnw_analytics_lo';
+const challenge = (extra: Record<string, string> = {}) =>
+  new Response('Authentication required', {
+    status: 401,
+    headers: {
+      'WWW-Authenticate': 'Basic realm="DNW analytics", charset="UTF-8"',
+      'Cache-Control': 'no-store, private',
+      'X-Robots-Tag': 'noindex, nofollow',
+      ...extra,
+    },
+  });
+
 export default async (req: Request, context: { next: () => Promise<Response> }) => {
-  // Logout: the page sends throwaway 'logout' credentials here. Answering 200 makes the browser cache
-  // them in place of the real password, so the next /analytics visit is asked for the password again.
+  // Logout, step 1: the page sends throwaway 'logout' credentials here. A realm challenge followed by
+  // 200 makes the browser replace the cached password for this realm with the throwaway pair.
+  // Step 2: a logged-out cookie forces one fresh password prompt on the next visit, even in browsers
+  // that keep the old password cached.
   if (new URL(req.url).pathname.replace(/\/+$/, '') === '/analytics/logout') {
     let user = '';
     try { user = atob((req.headers.get('authorization') || '').replace(/^Basic /, '')).split(':')[0]; } catch { /* none */ }
-    return new Response(user === 'logout' ? 'Logged out' : 'Use the Log out button', {
-      status: user === 'logout' ? 200 : 401,
-      headers: { 'Cache-Control': 'no-store, private', 'X-Robots-Tag': 'noindex, nofollow' },
-    });
-  }
-  if (!(await authorized(req))) {
-    return new Response('Authentication required', {
-      status: 401,
+    if (user !== 'logout') return challenge();
+    return new Response('Logged out', {
+      status: 200,
       headers: {
-        'WWW-Authenticate': 'Basic realm="DNW analytics", charset="UTF-8"',
         'Cache-Control': 'no-store, private',
         'X-Robots-Tag': 'noindex, nofollow',
+        'Set-Cookie': `${LOGOUT_COOKIE}=1; Path=/analytics; Max-Age=86400; HttpOnly; Secure; SameSite=Strict`,
       },
     });
   }
+  if ((req.headers.get('cookie') || '').split(/;\s*/).includes(`${LOGOUT_COOKIE}=1`)) {
+    // Reject whatever is cached once and clear the flag, so the next request is the prompt's answer.
+    return challenge({ 'Set-Cookie': `${LOGOUT_COOKIE}=; Path=/analytics; Max-Age=0; HttpOnly; Secure; SameSite=Strict` });
+  }
+  if (!(await authorized(req))) return challenge();
   const res = await context.next();
   const out = new Response(res.body, res);
   out.headers.set('Cache-Control', 'no-store, private');
