@@ -164,6 +164,14 @@ export default function Dashboard() {
   }, []);
 
   const m = useMemo(() => compute(events), [events]);
+
+  // HTTP Basic Auth has no real logout: replace the browser's cached password with throwaway credentials.
+  const logout = () => {
+    const xhr = new XMLHttpRequest();
+    xhr.open('GET', '/analytics/logout', true, 'logout', 'logout');
+    xhr.onloadend = () => window.location.replace('/');
+    xhr.send();
+  };
   const utm = getFirstTouchUtm();
   const [cur, ...prev] = m.weeks;
 
@@ -191,7 +199,10 @@ export default function Dashboard() {
         <p className="dash__note">
           Analytics consent in this browser: <strong>{getConsent() === 'granted' ? 'allowed (local + GA4 if configured)' : getConsent() === 'denied' ? 'declined (nothing recorded)' : 'not chosen (local only)'}</strong>.
         </p>
-        <nav className="dash__nav"><a href="/">Back to site</a></nav>
+        <nav className="dash__nav">
+          <a href="/">Back to site</a>
+          <button type="button" className="btn btn--ghost dash__logout" onClick={logout}>Log out</button>
+        </nav>
       </header>
 
       <ConcertDemand />

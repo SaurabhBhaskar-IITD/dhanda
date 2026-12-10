@@ -17,6 +17,16 @@ async function authorized(req: Request) {
 }
 
 export default async (req: Request, context: { next: () => Promise<Response> }) => {
+  // Logout: the page sends throwaway 'logout' credentials here. Answering 200 makes the browser cache
+  // them in place of the real password, so the next /analytics visit is asked for the password again.
+  if (new URL(req.url).pathname.replace(/\/+$/, '') === '/analytics/logout') {
+    let user = '';
+    try { user = atob((req.headers.get('authorization') || '').replace(/^Basic /, '')).split(':')[0]; } catch { /* none */ }
+    return new Response(user === 'logout' ? 'Logged out' : 'Use the Log out button', {
+      status: user === 'logout' ? 200 : 401,
+      headers: { 'Cache-Control': 'no-store, private', 'X-Robots-Tag': 'noindex, nofollow' },
+    });
+  }
   if (!(await authorized(req))) {
     return new Response('Authentication required', {
       status: 401,
