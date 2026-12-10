@@ -66,10 +66,6 @@ export default function Crew() {
       <div className="crew">
         <div className="crew__pitch">
           <p>Join for early word on live dates in your city and new releases. Sign-up here is a demo flow only.</p>
-          <p className="disclaimer">
-            <strong>No real notifications are sent.</strong> Enter demo details only, such as a test email. Do not enter
-            a real phone number, address or personal data. Entries are stored in this browser.
-          </p>
         </div>
 
         {done ? (
